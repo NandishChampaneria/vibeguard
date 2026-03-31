@@ -1,0 +1,34 @@
+{
+  "name": "vibeguard",
+  "version": "1.0.0",
+  "description": "Floating macOS overlay for local AI coding activity across Codex CLI, Cursor, and Claude Code.",
+  "type": "module",
+  "main": "build/main/index.js",
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "clean": "rm -rf build dist release",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "compile": "npm run clean && tsc -p tsconfig.json && node scripts/generate-tray-icons.mjs && node scripts/copy-static.mjs",
+    "overlay:lab": "python3 -m http.server 4173 -d playground",
+    "package:dir": "npm run compile && electron-builder --dir --config electron-builder.json",
+    "dev": "npm run package:dir && VIBEGUARD_DEV=1 dist/mac-arm64/VibeGuard.app/Contents/MacOS/VibeGuard",
+    "build": "npm run compile && electron-builder --config electron-builder.json"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.101.0",
+    "active-win": "^8.0.0",
+    "dotenv": "^17.3.1",
+    "electron-store": "^8.1.0",
+    "http-mitm-proxy": "^1.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "electron": "^29.4.6",
+    "electron-builder": "^24.13.3",
+    "typescript": "^5.9.2"
+  },
+  "build": {
+    "extends": null
+  }
+}

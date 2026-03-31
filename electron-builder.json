@@ -1,0 +1,19 @@
+{
+  "appId": "com.vibeguard.app",
+  "productName": "VibeGuard",
+  "files": [
+    "build/**/*",
+    "src/**/*.html",
+    "src/**/*.css",
+    "assets/**/*",
+    "package.json"
+  ],
+  "npmRebuild": false,
+  "mac": {
+    "target": "dmg",
+    "category": "public.app-category.developer-tools"
+  },
+  "directories": {
+    "output": "dist"
+  }
+}

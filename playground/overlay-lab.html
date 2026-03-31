@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VibeGuard Overlay Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./overlay-lab.css" />
+  </head>
+  <body>
+    <main class="lab-shell">
+      <section class="controls">
+        <div class="panel">
+          <p class="eyebrow">Overlay Lab</p>
+          <h1>Design the pill live</h1>
+          <p class="lede">
+            Switch states, tweak copy, and edit CSS in real time. When you like the result, we can move it back into the app.
+          </p>
+        </div>
+
+        <div class="panel">
+          <p class="panel-title">State</p>
+          <div class="button-row">
+            <button data-state="idle">Idle</button>
+            <button data-state="building">Building</button>
+            <button data-state="waiting">Waiting</button>
+            <button data-state="complete">Complete</button>
+            <button data-state="error">Error</button>
+          </div>
+        </div>
+
+        <div class="panel form-grid">
+          <label>
+            Adapter Label
+            <input id="adapterLabel" type="text" value="Cursor" />
+          </label>
+          <label>
+            State Detail
+            <textarea id="detailText" rows="3">Generating files...</textarea>
+          </label>
+        </div>
+
+        <div class="panel form-grid compact">
+          <label>
+            Idle
+            <input id="colorIdle" type="color" value="#73808f" />
+          </label>
+          <label>
+            Building
+            <input id="colorBuilding" type="color" value="#36d98a" />
+          </label>
+          <label>
+            Waiting
+            <input id="colorWaiting" type="color" value="#f3b54a" />
+          </label>
+          <label>
+            Complete
+            <input id="colorComplete" type="color" value="#57a7ff" />
+          </label>
+          <label>
+            Error
+            <input id="colorError" type="color" value="#ff6b6b" />
+          </label>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <p class="panel-title">Overlay CSS</p>
+            <button id="resetCss" class="ghost">Reset CSS</button>
+          </div>
+          <textarea id="cssEditor" class="css-editor" spellcheck="false"></textarea>
+        </div>
+      </section>
+
+      <section class="preview-shell">
+        <div class="preview-stage">
+          <div class="preview-grid"></div>
+          <section class="pill" id="pill" role="button" aria-label="VibeGuard status overlay">
+            <div class="header">
+              <div class="app-chip">
+                <div class="app-icon" id="appIcon">
+                  <img class="app-icon-image" id="appIconImage" alt="" />
+                  <span id="appIconGlyph">+</span>
+                </div>
+                <p class="app" id="app">Cursor</p>
+              </div>
+              <span class="mode-dot" id="modeDot"></span>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="body">
+              <div class="dot" id="dot"></div>
+              <div class="copy">
+                <p class="status" id="status">Building...</p>
+                <p class="detail" id="detail">Generating files</p>
+              </div>
+            </div>
+
+            <div class="progress-track" id="progressTrack">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <style id="liveOverlayStyles"></style>
+    <script type="module" src="./overlay-lab.js"></script>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome To VibeGuard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #111111;
+        --panel: #171717;
+        --border: #2e2e2e;
+        --text: #f7f7f8;
+        --muted: rgba(247, 247, 248, 0.56);
+        --accent: #21ba86;
+        --accent-hover: #1cc68d;
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+
+      body {
+        min-height: 100vh;
+        font-family: "Roboto", "SF Pro Display", "Segoe UI", sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at top, rgba(33, 186, 134, 0.1), transparent 32%), var(--bg);
+        display: grid;
+        place-items: center;
+        padding: 20px;
+      }
+
+      .panel {
+        width: min(100%, 380px);
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: var(--panel);
+        padding: 22px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 24px;
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+      }
+
+      .lede {
+        margin: 8px 0 0;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+
+      .note {
+        margin-top: 14px;
+        font-size: 12px;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <section class="panel">
+      <h1>Welcome to VibeGuard</h1>
+      <p class="lede">Use the menu bar icon to choose Cursor, Codex CLI, or Claude Code whenever you’re ready.</p>
+      <p class="note">You can switch tools any time from the menu bar.</p>
+    </section>
+    <script type="module" src="./onboarding.js"></script>
+  </body>
+</html>
